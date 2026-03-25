@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Azad Hussain | Portfolio</title>
+
+    <style>
+      :root {
+        --bg: #0f172a;
+        --glass: rgba(255, 255, 255, 0.08);
+        --primary: #38bdf8;
+        --secondary: #22c55e;
+        --text: #e5e7eb;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", sans-serif;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: rgba(2, 6, 23, 0.9);
+        backdrop-filter: blur(10px);
+        padding: 18px 8%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        font-size: 26px;
+        color: var(--primary);
+      }
+
+      .logo span {
+        color: var(--secondary);
+      }
+
+      nav a {
+        margin-left: 20px;
+        text-decoration: none;
+        color: var(--text);
+        font-weight: 500;
+        position: relative;
+      }
+
+      nav a::after {
+        content: "";
+        position: absolute;
+        width: 0%;
+        height: 2px;
+        left: 0;
+        bottom: -5px;
+        background: var(--primary);
+        transition: 0.3s;
+      }
+
+      nav a:hover::after {
+        width: 100%;
+      }
+
+      .hero {
+        min-height: 90vh;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 80px 8%;
+        gap: 40px;
+      }
+
+      .hero-text h1 {
+        font-size: 44px;
+      }
+
+      .hero-text span {
+        color: var(--primary);
+      }
+
+      .hero-text h3 {
+        margin: 12px 0;
+        color: var(--secondary);
+      }
+
+      .hero-text p {
+        max-width: 520px;
+        margin-bottom: 25px;
+        color: #cbd5f5;
+      }
+
+      .btn {
+        padding: 14px 32px;
+        border-radius: 30px;
+        border: none;
+        background: linear-gradient(45deg, var(--primary), var(--secondary));
+        color: #000;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .btn:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 25px rgba(56, 189, 248, 0.4);
+      }
+
+      .hero-img img {
+        width: 320px;
+        border-radius: 50%;
+        border: 4px solid var(--primary);
+      }
+
+      .grid {
+        display: flex;
+        gap: 25px;
+        justify-content: center;
+        flex-wrap: wrap;
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+
+      .card {
+        background: var(--glass);
+        backdrop-filter: blur(12px);
+        padding: 30px;
+        width: 320px;
+        border-radius: 20px;
+        text-align: center;
+        transition: 0.3s;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .card:hover {
+        transform: translateY(-10px);
+        border-color: var(--primary);
+      }
+
+      .project-icon {
+        font-size: 45px;
+        margin-bottom: 15px;
+      }
+
+      .card h3 {
+        color: var(--secondary);
+        margin-bottom: 10px;
+      }
+
+      .project-link {
+        display: inline-block;
+        margin-top: 20px;
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: 600;
+        border: 2px solid var(--primary);
+        padding: 8px 20px;
+        border-radius: 25px;
+        transition: 0.3s;
+      }
+
+      .project-link:hover {
+        background: var(--primary);
+        color: #000;
+      }
+
+      section {
+        padding: 80px 8%;
+      }
+
+      section h2 {
+        text-align: center;
+        font-size: 32px;
+        margin-bottom: 40px;
+        color: var(--primary);
+      }
+
+      .about-box {
+        background: var(--glass);
+        backdrop-filter: blur(12px);
+        padding: 40px;
+        border-radius: 20px;
+        max-width: 900px;
+        margin: auto;
+      }
+
+      .about-box p {
+        font-size: 17px;
+        line-height: 1.8;
+      }
+
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 20px;
+      }
+
+      
+      .blog-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+
+      .blog-card {
+        background: var(--glass);
+        backdrop-filter: blur(12px);
+        padding: 30px;
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: 0.3s ease;
+      }
+
+      .blog-card:hover {
+        border-color: var(--secondary);
+        transform: scale(1.02);
+      }
+
+      .blog-date {
+        font-size: 14px;
+        color: var(--primary);
+        margin-bottom: 10px;
+        font-weight: 600;
+      }
+
+      .blog-card h3 {
+        margin-bottom: 15px;
+        color: #fff;
+      }
+
+      .blog-card p {
+        color: #cbd5f5;
+        font-size: 15px;
+        line-height: 1.6;
+        margin-bottom: 20px;
+      }
+
+      .read-more {
+        color: var(--secondary);
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 14px;
+        transition: 0.2s;
+      }
+
+      .read-more:hover {
+        letter-spacing: 1px;
+      }
+
+      .skill-card {
+        background: var(--glass);
+        padding: 20px;
+        text-align: center;
+        border-radius: 15px;
+        transition: 0.3s;
+      }
+
+      .skill-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      }
+
+      .skill-card h4 {
+        color: var(--secondary);
+      }
+
+      .edu-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+      }
+
+      .edu-card {
+        background: var(--glass);
+        padding: 25px;
+        border-radius: 18px;
+      }
+
+      .edu-card h3 {
+        color: var(--secondary);
+      }
+
+      .contact-box {
+        text-align: center;
+        background: var(--glass);
+        padding: 40px;
+        border-radius: 20px;
+        max-width: 600px;
+        margin: auto;
+      }
+
+      .contact-box p {
+        margin: 10px 0;
+        font-size: 17px;
+      }
+
+      footer {
+        text-align: center;
+        padding: 20px;
+        background: #020617;
+        margin-top: 50px;
+      }
+
+      @media (max-width: 900px) {
+        .hero {
+          flex-direction: column-reverse;
+          text-align: center;
+        }
+        nav {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <h2 class="logo">Azad Hussain<span>.</span></h2>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero" id="home">
+      <div class="hero-text">
+        <h1>Hi, I'm <span>Azad Hussain</span></h1>
+        <h3>Frontend & Full Stack Developer</h3>
+        <p>
+          Passionate SMIT student focused on building modern, responsive, and
+          user-friendly web applications using latest technologies.
+        </p>
+        <a href="#contact"><button class="btn">Hire Me</button></a>
+      </div>
+      <div class="hero-img">
+        <img src="WhatsAppImage2025-12-20at9.21.03PM.jpg" alt="Azad Hussain" />
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>About Me</h2>
+      <div class="about-box">
+        <p>
+          My name is <b>Azad Hussain</b>. I have completed my
+          <b>FSc (Pre-Medical)</b>
+          and I am currently studying Web & App Development at
+          <b>Saylani Mass IT Training Program (SMIT)</b>. <br /><br />
+          I love learning new technologies, solving problems, and creating
+          beautiful, responsive websites. My goal is to become a skilled
+          full-stack developer and work on impactful real-world projects.
+        </p>
+      </div>
+    </section>
+
+    
+    <section id="projects">
+      <h2>My Projects</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="project-icon">🦷</div>
+          <h3>SmileCare Dental</h3>
+          <p>
+            A professional healthcare landing page featuring service grids and
+            appointment booking UI.
+          </p>
+          <a href="project.html" class="project-link">View Project</a>
+        </div>
+
+        <div class="card">
+          <div class="project-icon">⚡</div>
+          <h3>Al-Hadi Electric</h3>
+          <p>
+            An e-commerce storefront for electrical products with a integrated
+            WhatsApp ordering system.
+          </p>
+          <a href="project1.html" class="project-link">View Project</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="blog">
+      <h2>Articles & Insights</h2>
+      <div class="blog-container">
+        <article class="blog-card">
+          <div class="blog-date">March 2026</div>
+          <h3>Modern Web Design Trends</h3>
+          <p>
+            Exploring how minimalist UI and glassmorphism are shaping the future
+            of web development.
+          </p>
+          <a href="#" class="read-more">Read Article →</a>
+        </article>
+
+        <article class="blog-card">
+          <div class="blog-date">February 2026</div>
+          <h3>The Power of Responsive Design</h3>
+          <p>
+            Why mobile-first development is no longer optional for modern
+            businesses in Pakistan.
+          </p>
+          <a href="#" class="read-more">Read Article →</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>My Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-card"><h4>HTML5</h4></div>
+        <div class="skill-card"><h4>CSS3</h4></div>
+        <div class="skill-card"><h4>JavaScript</h4></div>
+        <div class="skill-card"><h4>React.js</h4></div>
+        <div class="skill-card"><h4>Node.js</h4></div>
+        <div class="skill-card"><h4>MongoDB</h4></div>
+        <div class="skill-card"><h4>Git & GitHub</h4></div>
+        <div class="skill-card"><h4>Responsive Design</h4></div>
+      </div>
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+      <div class="edu-grid">
+        <div class="edu-card">
+          <h3>FSc (Pre-Medical)</h3>
+          <p>Completed</p>
+        </div>
+        <div class="edu-card">
+          <h3>Saylani Mass IT Training Program</h3>
+          <p>Taj Institute of IT, Sukkur</p>
+          <p>Web & App Development (Ongoing)</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact Me</h2>
+      <div class="contact-box">
+        <p>📞 0324-2624517</p>
+        <p>📧 azadhussain@email.com</p>
+        <p>📍 Sukkur, Pakistan</p>
+        <p></p>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2026 Azad Hussain | All Rights Reserved</p>
+    </footer>
+  </body>
+</html>
